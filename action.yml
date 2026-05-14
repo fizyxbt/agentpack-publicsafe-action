@@ -1,0 +1,21 @@
+name: Agentpack Publicsafe
+description: Check public repository hygiene without outbound calls or dependencies.
+author: agentpack contributors
+branding:
+  icon: shield
+  color: green
+inputs:
+  path:
+    description: Repository path to audit.
+    required: false
+    default: .
+  allow-readme-warning-words:
+    description: Allow required README safety wording.
+    required: false
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Run public-safe audit
+      shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/scripts/publicsafe_action.py" "${{ inputs.path }}" --allow-readme-warning-words "${{ inputs.allow-readme-warning-words }}"
